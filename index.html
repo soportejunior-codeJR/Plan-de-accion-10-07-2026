@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prioridades de Automatización e IA — Fundación ROFÉ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-meta">Documento Estratégico · 2026</div>
+            <h1>Prioridades de Automatización e IA</h1>
+            <p class="subtitle">Fundación ROFÉ — Prerrequisito Transversal de Datos</p>
+            <div class="author-tag">Por: <strong>Samuel Rojas</strong> (via Claude Code) · 10 de Julio, 2026</div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Resumen Ejecutivo -->
+        <section class="card summary-section">
+            <h2>Resumen Ejecutivo</h2>
+            <p class="highlight-text">
+                De las 7 áreas solicitadas por la dirección, <strong>5 consumen directamente datos de participantes</strong>. 
+                La BD centralizada no es "otra tarea más": es el cimiento que determina si las demás soluciones se construyen una sola vez o se reconstruyen constantemente.
+            </p>
+
+            <!-- Filtros Interactivos -->
+            <div class="filter-container">
+                <span class="filter-label">Filtrar por Dependencia:</span>
+                <button class="btn active" onclick="filterTable('all')">Todas</button>
+                <button class="btn" onclick="filterTable('critica')">Crítica / Alta</button>
+                <button class="btn" onclick="filterTable('media')">Media / Baja</button>
+            </div>
+
+            <div class="table-responsive">
+                <table id="priorityTable">
+                    <thead>
+                        <tr>
+                            <th>Prioridad</th>
+                            <th>Área Solicitada</th>
+                            <th>Dependencia BD Central</th>
+                            <th>Estado Actual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-dep="all">
+                            <td><span class="badge p0">P0</span></td>
+                            <td><strong>Diagnóstico por entrevistas</strong> (Oficina)</td>
+                            <td>— (Alimenta la BD)</td>
+                            <td><span class="status mandatory">Obligatorio / Primero</span></td>
+                        </tr>
+                        <tr data-dep="critica">
+                            <td><span class="badge p1">P1</span></td>
+                            <td><strong>Fundación de datos:</strong> BD Centralizada (Supabase)</td>
+                            <td><span class="dep-level high">Es la BD</span></td>
+                            <td><span class="status progress">~70% construido (MVP)</span></td>
+                        </tr>
+                        <tr data-dep="critica">
+                            <td><span class="badge p2">P2</span></td>
+                            <td>Gestión inteligente de participantes (Área 2)</td>
+                            <td><span class="dep-level high">Crítica</span></td>
+                            <td><span class="status progress">~60% operando</span></td>
+                        </tr>
+                        <tr data-dep="critica">
+                            <td><span class="badge p3">P3</span></td>
+                            <td>Analítica y toma de decisiones (Área 8)</td>
+                            <td><span class="dep-level high">Crítica</span></td>
+                            <td><span class="status partial">Parcial (Dashboards + PowerBI)</span></td>
+                        </tr>
+                        <tr data-dep="critica">
+                            <td><span class="badge p4">P4</span></td>
+                            <td>Ecosistema Google Workspace (Área 7)</td>
+                            <td><span class="dep-level high">Alta</span></td>
+                            <td><span class="status partial">Parcial (n8n activo)</span></td>
+                        </tr>
+                        <tr data-dep="critica">
+                            <td><span class="badge p5">P5</span></td>
+                            <td>Convocatorias y selección (Área 3)</td>
+                            <td><span class="dep-level high">Alta</span></td>
+                            <td><span class="status pending">No iniciado</span></td>
+                        </tr>
+                        <tr data-dep="media">
+                            <td><span class="badge p6">P6</span></td>
+                            <td>Asistentes virtuales / WhatsApp (Área 4)</td>
+                            <td><span class="dep-level medium">Media–Alta</span></td>
+                            <td><span class="status pending">No iniciado</span></td>
+                        </tr>
+                        <tr data-dep="media">
+                            <td><span class="badge p7">P7</span></td>
+                            <td>Organización documental institucional (Área 6)</td>
+                            <td><span class="dep-level medium">Media</span></td>
+                            <td><span class="status pending">No iniciado (Pseudonimizador OK)</span></td>
+                        </tr>
+                        <tr data-dep="media">
+                            <td><span class="badge p8">P8</span></td>
+                            <td>Marketing y difusión (Área 5)</td>
+                            <td><span class="dep-level medium">Media</span></td>
+                            <td><span class="status pending">No iniciado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- El Argumento Técnico -->
+        <section class="card info-section">
+            <h2>¿Por qué la BD centralizada no es opcional?</h2>
+            <div class="grid-reasons">
+                <div class="reason-item">
+                    <h3>1. Costo de la dispersión</h3>
+                    <p>Ya se vivió el costo de no tenerla. La BD principal anterior se vició y obligó a rehacer la estructura. Automatizar sobre fuentes dispersas repite ese ciclo.</p>
+                </div>
+                <div class="reason-item">
+                    <h3>2. Identidad Única</h3>
+                    <p>Alertas, modelos predictivos y bots consultan la misma entidad: <strong>la persona</strong>. Sin una clave única (cédula/email), cada área operará con una verdad distinta.</p>
+                </div>
+                <div class="reason-item">
+                    <h3>3. Ventaja del 70%</h3>
+                    <p>Supabase ya consolida 4 cohortes históricas con cruce exacto y ETL diario vía n8n. Terminarla requiere semanas, no meses.</p>
+                </div>
+                <div class="reason-item">
+                    <h3>4. Errores a escala</h3>
+                    <p>Automatizar sobre datos sucios masifica el error: alertas a alumnos retirados o diplomas con nombres mal escritos de forma masiva.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ruta de Trabajo -->
+        <section class="card roadmap-section">
+            <h2>Ruta Sugerida de Implementación (90 Días)</h2>
+            <div class="timeline">
+                <div class="timeline-block">
+                    <div class="timeline-time">Semanas 1–2</div>
+                    <div class="timeline-content">
+                        <h3>Fase de Diagnóstico y Quick Wins</h3>
+                        <p><strong>Frente Datos:</strong> P0 - Entrevistas individuales y levantamiento de hojas paralelas.</p>
+                        <p><strong>Frente Automatización:</strong> Creación automatizada de reuniones en Calendar y Zoom.</p>
+                    </div>
+                </div>
+                <div class="timeline-block">
+                    <div class="timeline-time">Semanas 3–6</div>
+                    <div class="timeline-content">
+                        <h3>Cierre de Fundación (P1)</h3>
+                        <p><strong>Frente Datos:</strong> Diccionario de datos final, integración de hallazgos P0 y conexión directa a Power BI.</p>
+                        <p><strong>Frente Automatización:</strong> P7 - Clasificación documental inteligente en Drive.</p>
+                    </div>
+                </div>
+                <div class="timeline-block">
+                    <div class="timeline-time">Semanas 7–10</div>
+                    <div class="timeline-content">
+                        <h3>Gestión Inteligente Activa (P2)</h3>
+                        <p><strong>Frente Datos:</strong> Despliegue de alertas de deserción en tiempo real cruzando asistencia + avance.</p>
+                        <p><strong>Frente Automatización:</strong> P6 - Configuración de FAQ bot web con base de conocimientos estática.</p>
+                    </div>
+                </div>
+                <div class="timeline-block">
+                    <div class="timeline-time">Semanas 11–13</div>
+                    <div class="timeline-content">
+                        <h3>Analítica Avanzada y Selección</h3>
+                        <p><strong>Frente Datos:</strong> P3 - Reportes automatizados para financiadores y primer modelo predictivo de permanencia.</p>
+                        <p><strong>Frente Automatización:</strong> P5 - Piloto de lectura y clasificación IA de hojas de vida guardando directo en Supabase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>Fundación ROFÉ — Conexiones: <code>[[00-vision-global]]</code> · <code>[[panel-datos-etl]]</code> · <code>[[q10-consolidacion]]</code></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
